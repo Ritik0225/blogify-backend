@@ -20,9 +20,9 @@
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="#">Home</a>
         </li>
-        <% if(locals.user) { %>
+        <% if(user) { %>
         <li class="nav-item">
-          <a class="nav-link" href="#">Add Blog</a>
+          <a class="nav-link" href="/blog/add-blog">Add Blog</a>
         </li>
         <li class="nav-item dropdown">
           <a
@@ -32,14 +32,14 @@
             data-bs-toggle="dropdown"
             aria-expanded="false"
           >
-            <%=user.fullName %>
+            <%= user.fullName %>
           </a>
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="/user/logout">Logout</a></li>
             <!-- <li><hr class="dropdown-divider" /></li> -->
           </ul>
         </li>
-        <% } else { %>
+        <% } else { %> 
         <li class="nav-item">
           <a class="nav-link" href="/user/login">Login</a>
         </li>

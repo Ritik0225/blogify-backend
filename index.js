@@ -5,6 +5,7 @@ import userRouter from "./routes/user.routes.js";
 import mongoose from "mongoose";
 import cookieParser from "cookie-parser";
 import { optionalAuth } from "./middlewares/auth.middleware.js";
+import blogRouter from "./routes/blog.routes.js";
 
 const app = express();
 dotenv.config();
@@ -21,6 +22,9 @@ app.get("/", optionalAuth, (req, res) => {
 //routes
 
 app.use("/user", userRouter);
+app.use("/blog", optionalAuth, blogRouter)
+
+// Now all /blog routes will have req.user set when a token is present, without requiring authentication.
 // app.listen(process.env.PORT, () => {
 //   console.log(`Server is running on port ${process.env.PORT}`);
 // });
